@@ -77,6 +77,8 @@ function task.run(obj)
 			return
 		end
 
+		print("Moving to waypoint:", RandomWaypoint.Name)
+
 		local success, result = pcall(function()
 			return Path:ComputeAsync(HRP.Position, RandomWaypoint.WorldPosition)
 		end)
@@ -90,7 +92,7 @@ function task.run(obj)
 			end
 		end
 
-		return RUNNING
+		-- return RUNNING
 	end
 
 	return SUCCESS

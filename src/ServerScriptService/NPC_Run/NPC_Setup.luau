@@ -18,6 +18,10 @@ function NPC_Setup:InitNpc()
 
 	NPC_Model.Parent = workspace
 	NPC_Model:PivotTo(SpawnPart.CFrame)
+    task.defer(function()
+        -- Prevent NPC lagging
+        NPC_Model:WaitForChild("HumanoidRootPart"):SetNetworkOwner(nil)
+    end)
 
 	local AgentSettings = {
 		AgentRadius = 3,
@@ -45,6 +49,10 @@ function NPC_Setup:InitNpc()
 		if TreeRunningState then
 			return
 		end
+
+        -- NPC_Obj.Blackboard.isDead = NPC_Model:FindFirstChild("Humanoid").Health <= 0
+
+        print("NPC isDead: " .. tostring(NPC_Obj.Blackboard.isDead))
 
 		local Result = CurrentNpc_Tree:run(NPC_Obj)
 		-- local SUCCESS,FAIL,RUNNING = 1,2,3
